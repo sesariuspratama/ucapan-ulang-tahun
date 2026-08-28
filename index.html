@@ -1,285 +1,472 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Happy Birthday 🎂</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: Arial, sans-serif;
-    }
+    <title>Untuk Kamu ❤️</title>
 
-    body {
-      min-height: 100vh;
-      overflow-x: hidden;
-      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
-      color: white;
-    }
+    <style>
 
-    .page {
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 25px;
-      position: relative;
-      overflow: hidden;
-    }
+        * {
+            box-sizing: border-box;
+        }
 
-    .card {
-      width: 100%;
-      max-width: 650px;
-      padding: 45px 25px;
-      border-radius: 30px;
-      background: rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(15px);
-      box-shadow: 0 20px 50px rgba(0,0,0,.2);
-      border: 1px solid rgba(255,255,255,.3);
-      z-index: 2;
-    }
+        body {
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
 
-    .cake {
-      font-size: 85px;
-      animation: bounce 2s infinite;
-      margin-bottom: 15px;
-    }
+            font-family: Arial, sans-serif;
 
-    h1 {
-      font-size: 48px;
-      margin-bottom: 10px;
-      text-shadow: 0 4px 10px rgba(0,0,0,.15);
-    }
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
 
-    h2 {
-      font-size: 28px;
-      margin-bottom: 20px;
-    }
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
 
-    .subtitle {
-      font-size: 18px;
-      line-height: 1.7;
-      margin-bottom: 30px;
-    }
 
-    button {
-      border: none;
-      padding: 15px 30px;
-      border-radius: 50px;
-      background: white;
-      color: #ff6f91;
-      font-size: 17px;
-      font-weight: bold;
-      cursor: pointer;
-      transition: .3s;
-      box-shadow: 0 8px 20px rgba(0,0,0,.15);
-    }
+        /* =========================
+           SLIDE
+        ========================= */
 
-    button:hover {
-      transform: scale(1.08);
-    }
+        .slide {
+            display: none;
 
-    #message {
-      display: none;
-      margin-top: 30px;
-      animation: muncul 1s ease;
-    }
+            width: 90%;
+            max-width: 420px;
 
-    #message p {
-      font-size: 18px;
-      line-height: 1.8;
-    }
+            background: white;
 
-    .heart {
-      position: absolute;
-      font-size: 25px;
-      animation: naik 7s linear infinite;
-      opacity: .7;
-    }
+            padding: 40px 25px;
 
-    .heart:nth-child(1) {
-      left: 10%;
-      animation-delay: 0s;
-    }
+            border-radius: 30px;
 
-    .heart:nth-child(2) {
-      left: 30%;
-      animation-delay: 2s;
-    }
+            text-align: center;
 
-    .heart:nth-child(3) {
-      left: 55%;
-      animation-delay: 4s;
-    }
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);
 
-    .heart:nth-child(4) {
-      left: 80%;
-      animation-delay: 1s;
-    }
+            animation: muncul 0.7s ease;
+        }
 
-    @keyframes bounce {
-      0%,100% {
-        transform: translateY(0);
-      }
-      50% {
-        transform: translateY(-15px);
-      }
-    }
+        .slide.aktif {
+            display: block;
+        }
 
-    @keyframes muncul {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
 
-    @keyframes naik {
-      from {
-        bottom: -50px;
-        transform: rotate(0deg);
-      }
-      to {
-        bottom: 110%;
-        transform: rotate(360deg);
-      }
-    }
+        /* =========================
+           TULISAN
+        ========================= */
 
-    .confetti {
-      position: fixed;
-      width: 10px;
-      height: 10px;
-      top: -20px;
-      z-index: 10;
-      animation: jatuh 3s linear forwards;
-    }
+        h1 {
+            color: #ff4f81;
+            font-size: 38px;
+            margin-bottom: 20px;
+        }
 
-    @keyframes jatuh {
-      to {
-        transform: translateY(110vh) rotate(720deg);
-      }
-    }
+        p {
+            color: #555;
+            font-size: 18px;
+            line-height: 1.6;
+        }
 
-    @media (max-width: 600px) {
-      h1 {
-        font-size: 35px;
-      }
 
-      h2 {
-        font-size: 23px;
-      }
+        /* =========================
+           TOMBOL
+        ========================= */
 
-      .cake {
-        font-size: 65px;
-      }
+        button {
+            margin-top: 15px;
 
-      .subtitle,
-      #message p {
-        font-size: 16px;
-      }
-    }
-  </style>
+            padding: 13px 28px;
+
+            border: none;
+            border-radius: 25px;
+
+            background: #ff4f81;
+            color: white;
+
+            font-size: 17px;
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.25s;
+
+            box-shadow: 0 6px 15px rgba(255, 79, 129, 0.3);
+        }
+
+        button:hover {
+            transform: scale(1.08);
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+
+        /* =========================
+           PESAWAT
+        ========================= */
+
+        #pesawat {
+            position: fixed;
+
+            display: none;
+
+            font-size: 110px;
+
+            z-index: 9999;
+
+            pointer-events: none;
+        }
+
+        #pesawat.terbang {
+            display: block;
+
+            animation: pesawatTerbang 1.2s linear forwards;
+        }
+
+
+        /*
+        PESAWAT MULAI DARI SEKITAR TOMBOL
+        DAN TERUS TERBANG SAMPAI KELUAR LAYAR.
+        */
+
+        @keyframes pesawatTerbang {
+
+            0% {
+                left: 50%;
+                top: 62%;
+
+                transform:
+                    translate(-50%, -50%)
+                    rotate(-5deg)
+                    scale(1);
+
+                opacity: 1;
+            }
+
+            100% {
+                left: 125%;
+                top: -20%;
+
+                transform:
+                    translate(-50%, -50%)
+                    rotate(-18deg)
+                    scale(1.15);
+
+                opacity: 1;
+            }
+
+        }
+
+
+        /* =========================
+           ANIMASI SLIDE
+        ========================= */
+
+        @keyframes muncul {
+
+            from {
+                opacity: 0;
+
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+
+                transform: scale(1);
+            }
+
+        }
+
+
+        /* =========================
+           HATI
+        ========================= */
+
+        .hati {
+            position: fixed;
+
+            bottom: -40px;
+
+            font-size: 25px;
+
+            opacity: 0.6;
+
+            pointer-events: none;
+
+            animation: hatiNaik 5s linear infinite;
+        }
+
+        .hati1 {
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .hati2 {
+            left: 30%;
+            animation-delay: 1s;
+        }
+
+        .hati3 {
+            left: 70%;
+            animation-delay: 2s;
+        }
+
+        .hati4 {
+            left: 90%;
+            animation-delay: 3s;
+        }
+
+
+        @keyframes hatiNaik {
+
+            0% {
+                bottom: -40px;
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 0.7;
+            }
+
+            100% {
+                bottom: 110%;
+                opacity: 0;
+            }
+
+        }
+
+    </style>
+
 </head>
+
 
 <body>
 
-  <div class="page">
 
-    <div class="heart">💗</div>
-    <div class="heart">💖</div>
-    <div class="heart">💕</div>
-    <div class="heart">💗</div>
+    <!-- PESAWAT -->
 
-    <div class="card">
+    <div id="pesawat">
+        ✈️
+    </div>
 
-      <div class="cake">🎂</div>
 
-      <h1>Happy Birthday! 🎉</h1>
+    <!-- HATI -->
 
-      <h2>Untuk Kamu ❤️</h2>
+    <div class="hati hati1">❤️</div>
+    <div class="hati hati2">💕</div>
+    <div class="hati hati3">💗</div>
+    <div class="hati hati4">❤️</div>
 
-      <p class="subtitle">
-        Hari ini adalah hari spesial karena seseorang yang luar biasa
-        sedang bertambah usia. ✨
-        <br>
-        Semoga hari ini dipenuhi kebahagiaan dan senyuman.
-      </p>
-<button id="btnUcapan" onclick="toggleUcapan()">
-  🎁 Buka Ucapan
-</button>
 
-<div id="message">
-  <p>
-    Selamat ulang tahun! 🥳🎂
-    <br><br>
+    <!-- =========================
+         SLIDE 1
+    ========================= -->
 
-    Semoga semua hal baik datang ke hidup kamu.
-    Semoga apa yang kamu impikan bisa tercapai,
-    selalu diberikan kesehatan, kebahagiaan,
-    dan dikelilingi orang-orang yang sayang sama kamu. ❤️
-    <br><br>
+    <div class="slide aktif" id="slide1">
 
-    Jangan lupa bahagia hari ini dan setiap hari.
-    ✨💐
-    <br><br>
+        <h1>Hai Kamu ❤️</h1>
 
-    <b>Once again, Happy Birthday! 🎉❤️</b>
-  </p>
-</div>
-<script>
-  function toggleUcapan() {
+        <p>
+            Aku punya sesuatu buat kamu...
+        </p>
 
-    const message = document.getElementById("message");
-    const button = document.getElementById("btnUcapan");
+        <button onclick="bukaPertama()">
+            Buka ❤️
+        </button>
 
-    if (message.style.display === "none" || message.style.display === "") {
+    </div>
 
-      message.style.display = "block";
-      button.innerHTML = "🔒 Tutup Ucapan";
 
-      buatConfetti();
+    <!-- =========================
+         SLIDE 2
+    ========================= -->
 
-    } else {
+    <div class="slide" id="slide2">
 
-      message.style.display = "none";
-      button.innerHTML = "🎁 Buka Ucapan";
+        <h1>Heii 😊</h1>
 
-    }
-  }
+        <p>
+            Jangan langsung di-skip ya wkwk.
+            Ada beberapa hal yang mau aku sampaikan.
+        </p>
 
-  function buatConfetti() {
+        <button onclick="lanjut()">
+            Lanjut ➜
+        </button>
 
-    for (let i = 0; i < 100; i++) {
+    </div>
 
-      const confetti = document.createElement("div");
 
-      confetti.classList.add("confetti");
+    <!-- =========================
+         SLIDE 3
+    ========================= -->
 
-      confetti.style.left = Math.random() * 100 + "vw";
+    <div class="slide" id="slide3">
 
-      confetti.style.background =
-        ["#ff4d6d", "#ffd166", "#06d6a0", "#118ab2", "#ffffff"]
-        [Math.floor(Math.random() * 5)];
+        <h1>Tau gak? ❤️</h1>
 
-      confetti.style.animationDuration =
-        (Math.random() * 2 + 2) + "s";
+        <p>
+            Kenal sama kamu adalah salah satu hal
+            yang bikin hari-hari jadi lebih berwarna.
+        </p>
 
-      document.body.appendChild(confetti);
+        <button onclick="lanjut()">
+            Lanjut 💕
+        </button>
 
-      setTimeout(() => {
-        confetti.remove();
-      }, 4000);
-    }
-  }
-</script>
-  
+    </div>
+
+
+    <!-- =========================
+         SLIDE 4
+    ========================= -->
+
+    <div class="slide" id="slide4">
+
+        <h1>Hari Spesial 🎂</h1>
+
+        <p>
+            Semoga hari ini penuh dengan kebahagiaan,
+            tawa, dan hal-hal baik.
+        </p>
+
+        <button onclick="lanjut()">
+            Lanjut ❤️
+        </button>
+
+    </div>
+
+
+    <!-- =========================
+         SLIDE 5
+    ========================= -->
+
+    <div class="slide" id="slide5">
+
+        <h1>Selamat Ulang Tahun! 🎂</h1>
+
+        <p>
+            Semoga panjang umur,
+            sehat selalu,
+            bahagia terus,
+            dan semua impian kamu
+            bisa tercapai. ❤️
+        </p>
+
+        <h2>
+            ❤️ 💕 🫶 💕 ❤️
+        </h2>
+
+        <button onclick="ulang()">
+            Ulangi 🔄
+        </button>
+
+    </div>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================= -->
+
+    <script>
+
+        let slideSekarang = 1;
+
+
+        /* =========================
+           TOMBOL PERTAMA
+        ========================= */
+
+        function bukaPertama() {
+
+            const pesawat =
+                document.getElementById("pesawat");
+
+
+            /*
+            Pesawat langsung mulai
+            terbang dari sekitar tombol.
+            */
+
+            pesawat.classList.add("terbang");
+
+
+            /*
+            Setelah animasi selesai,
+            langsung pindah ke slide 2.
+            */
+
+            setTimeout(function() {
+
+                document
+                    .getElementById("slide1")
+                    .classList
+                    .remove("aktif");
+
+
+                document
+                    .getElementById("slide2")
+                    .classList
+                    .add("aktif");
+
+
+                /*
+                Pesawat dihapus setelah
+                keluar dari layar.
+                */
+
+                pesawat.classList.remove("terbang");
+
+                slideSekarang = 2;
+
+            }, 1200);
+
+        }
+
+
+        /* =========================
+           SLIDE BERIKUTNYA
+        ========================= */
+
+        function lanjut() {
+
+            document
+                .getElementById("slide" + slideSekarang)
+                .classList
+                .remove("aktif");
+
+
+            slideSekarang++;
+
+
+            document
+                .getElementById("slide" + slideSekarang)
+                .classList
+                .add("aktif");
+
+        }
+
+
+        /* =========================
+           ULANGI
+        ========================= */
+
+        function ulang() {
+
+            location.reload();
+
+        }
+
+    </script>
+
 
 </body>
+
 </html>
